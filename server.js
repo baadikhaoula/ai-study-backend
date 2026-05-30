@@ -2,27 +2,20 @@ const express = require('express');
 const cors = require('cors');
 const app = express();
 
-// Middleware pour autoriser les requêtes venant de n'importe où (Android, navigateur, etc.)
+// --- IMPORTATION DE VOS ROUTES ---
+const notesRouter = require('./routes/notes'); 
+const tasksRouter = require('./routes/tasks');
+
 app.use(cors());
-app.use(express.json()); // Permet à ton serveur de lire des données JSON envoyées par Android
+app.use(express.json());
 
-// Route pour les notes
-app.get('/notes', (req, res) => {
-    res.json([
-        { id: "1", title: "Test", content: "Ceci est une note de test" }
-    ]);
-});
+// --- LIAISON DES ROUTES ---
+// C'est ici que vous définissez que tout ce qui commence par /api/notes
+// doit être géré par le fichier routes/notes.js
+app.use('/api/notes', notesRouter);
+app.use('/api/tasks', tasksRouter);
 
-// Route pour les tâches
-app.get('/tasks', (req, res) => {
-    res.json([
-        { id: "1", title: "Tâche 1", description: "Faire les courses" }
-    ]);
-});
-
-// Configuration du port pour Railway ou local
 const PORT = process.env.PORT || 3000;
-
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Serveur démarré et en écoute sur le port ${PORT}`);
+    console.log(`Serveur prêt sur le port ${PORT}`);
 });
